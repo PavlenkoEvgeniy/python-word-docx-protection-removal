@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DOCX Unlocker
+GenericName=DOCX Protection Remover
+Comment=Remove document protection from DOCX files
+Exec=docx-unlocker
+Icon=docx-unlocker
+Terminal=false
+Categories=Office;Utility;
+Keywords=docx;word;protection;unlock;documentProtection;
+StartupNotify=true

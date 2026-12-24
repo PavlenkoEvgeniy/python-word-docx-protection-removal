@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docx-unlocker"
+version = "0.1.0"
+description = "Remove document protection from DOCX files"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Pavlenko Evgeniy", email = "pavlenkoevgeniy85@gmail.com"}
+]
+keywords = [
+    "docx",
+    "word",
+    "documentProtection",
+    "protection",
+    "unlock",
+    "batch",
+    "tkinter",
+    "gui",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Office Suites",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "Pillow>=10.0.0",
+]
+dnd = [
+    "tkinterdnd2>=0.3.0",
+]
+
+[project.scripts]
+docx-unlocker = "docx_unlocker.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docx_unlocker = ["icon.png", "locales/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --cov=docx_unlocker --cov-branch --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["docx_unlocker"]
+branch = true
+omit = ["*/tests/*", "*/test_*.py"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true

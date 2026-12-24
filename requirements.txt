@@ -1,0 +1,10 @@
+# DOCX Unlocker has no mandatory runtime dependencies beyond the Python standard
+# library and Tkinter. Drag & drop is an optional runtime dependency.
+
+# Optional runtime dependency
+tkinterdnd2>=0.3.0
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+Pillow>=10.0.0
