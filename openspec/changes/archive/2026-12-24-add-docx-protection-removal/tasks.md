@@ -36,6 +36,6 @@
 
 ## 5. Публикация
 
-- [ ] 5.1 Создать публичный репозиторий `PavlenkoEvgeniy/python-word-docx-protection-removal`, запушить `main`, дождаться зелёного CI на трёх ОС
-- [ ] 5.2 Архивировать изменение OpenSpec, проверить `openspec validate`
-- [ ] 5.3 Поставить тег `v0.1.0` и проверить релиз с четырьмя установщиками (`.deb`, `.rpm`, `setup.exe`, `.dmg`)
+- [x] 5.1 Создать публичный репозиторий `PavlenkoEvgeniy/python-word-docx-protection-removal`, запушить `main`, дождаться зелёного CI на трёх ОС
+- [x] 5.2 Архивировать изменение OpenSpec, проверить `openspec validate`
+- [x] 5.3 Поставить тег `v0.1.0` и проверить релиз с четырьмя установщиками (`.deb`, `.rpm`, `setup.exe`, `.dmg`)
