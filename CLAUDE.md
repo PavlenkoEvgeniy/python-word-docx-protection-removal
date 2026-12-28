@@ -41,8 +41,12 @@ make pyinstaller     # one-file local build
 ```
 
 CI (`.github/workflows/build.yml`) runs tests on Ubuntu, Windows, and macOS with Python
-3.14 (Linux under `xvfb-run`; macOS with `--no-cov`), builds PyInstaller binaries and
-the platform installers, and publishes a release when a `v*` tag is pushed.
+3.14 (Linux under `xvfb-run`; macOS with `--no-cov`), plus a legacy Windows job with
+Python 3.8.10 (32-bit, `--no-cov`), builds PyInstaller binaries and the platform
+installers, and publishes a release when a `v*` tag is pushed. Source code must remain
+Python 3.8 compatible (`requires-python = ">=3.8"`; the legacy Windows build uses
+Python 3.8.10 x86 and PyInstaller 5.13.1; Pillow is dev-only and pinned `<11` on
+Python 3.8).
 
 ## Architecture
 
@@ -60,8 +64,11 @@ independent of Tkinter so they are testable headless and reusable:
   encrypted/legacy OLE containers (`OLE_SIGNATURE`), and `OSError` when the result cannot
   be written. If nothing matched, no file is written.
 - `update_checker.py` — optional check of the latest GitHub release, numeric version
-  comparison, and per-OS release-asset selection. Tk-free; touches the network only
-  when `check_for_update()` is called.
+  comparison, and per-OS release-asset selection. On Windows it detects the running
+  generation (`sys.getwindowsversion()` major < 10 means Windows 7/8/8.1) and picks
+  the legacy `windows7-setup.exe` or the modern `windows-setup.exe`, falling back to
+  the release page when the matching asset is missing. Tk-free; touches the network
+  only when `check_for_update()` is called.
 - `settings_store.py` — versioned JSON settings (`language`, `check_updates`,
   `remove_document_protection`, `remove_permission_ranges`, and `output_dir`) with
   per-field validation/fallback and atomic writes.
@@ -134,13 +141,22 @@ independent of Tkinter so they are testable headless and reusable:
 - Linux installers are `.deb` and `.rpm` built by `packaging/linux/build_packages.sh`;
   both install `/usr/bin/docx-unlocker`, a desktop entry, and a 256 px hicolor icon.
   The RPM spec disables `__os_install_post` so the one-file payload is not stripped.
-- Windows installer is Inno Setup `packaging/windows/docx-unlocker.iss`, producing
+- Windows 10/11 installer is Inno Setup `packaging/windows/docx-unlocker.iss` with
+  Python 3.14 x64 (`MinVersion=10.0`), producing
   `DocxUnlocker-<version>-windows-setup.exe`.
+- Windows 7 SP1 / 8 / 8.1 installer is a 32-bit PyInstaller build with Python 3.8.10
+  x86 and PyInstaller 5.13.1, packaged by
+  `packaging/windows/docx-unlocker-legacy.iss` (`MinVersion=6.1sp1`,
+  `ArchitecturesAllowed=x86compatible x64compatible`, output
+  `DocxUnlocker-<version>-windows7-setup.exe`). It runs on 32-bit and 64-bit legacy
+  Windows; Windows 7 needs KB2533623 and the Universal C Runtime KB2999226.
 - macOS installer is `DocxUnlocker-<version>-macos.dmg` containing `DOCX Unlocker.app`
   and an `/Applications` symlink.
 - Release assets are installers only; do not upload raw PyInstaller binaries or `.app`
   internals (`artifacts/**/*` would leak them).
 - Installers are unsigned; README states the SmartScreen/Gatekeeper warnings.
 - The update checker picks the installer for the running system: Linux `.deb` or
-  `.rpm` via `/etc/os-release` (falling back to available tools), Windows `setup.exe`,
-  macOS `.dmg`/`.pkg`, and the release page when no matching asset exists.
+  `.rpm` via `/etc/os-release` (falling back to available tools), Windows
+  `windows7-setup.exe` on Windows 7/8/8.1 (`sys.getwindowsversion()` major < 10) and
+  `windows-setup.exe` on Windows 10/11, macOS `.dmg`/`.pkg`, and the release page
+  when no matching asset exists.

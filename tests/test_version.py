@@ -1,5 +1,4 @@
 import re
-import tomllib
 from pathlib import Path
 
 import docx_unlocker
@@ -13,12 +12,15 @@ def _read(path: str) -> str:
 
 
 def test_version_is_consistent_across_project_files():
-    pyproject = tomllib.loads(_read("pyproject.toml"))
+    pyproject_match = re.search(
+        r'^version\s*=\s*"([^"]+)"', _read("pyproject.toml"), re.MULTILINE
+    )
+    assert pyproject_match is not None
     readme = _read("README.md")
     readme_match = re.search(r"Version\s+\*\*([0-9.]+)\*\*", readme)
     assert readme_match is not None
     assert docx_unlocker.__version__ == config.version
-    assert docx_unlocker.__version__ == pyproject["project"]["version"]
+    assert docx_unlocker.__version__ == pyproject_match.group(1)
     assert docx_unlocker.__version__ == readme_match.group(1)
 
 
