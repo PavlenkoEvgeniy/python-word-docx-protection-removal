@@ -43,13 +43,13 @@ class AboutDialog:
 
         photo = load_about_icon(self.window, 128)
         if photo is not None:
-            logo = tk.Label(frame, image=photo, borderwidth=0)
+            logo = ttk.Label(frame, image=photo)
             # The label owns the image; a PhotoImage referenced only by the
             # short-lived dialog would be destroyed by garbage collection.
             logo.image = photo
             logo.pack(pady=(0, 4))
 
-        tk.Label(
+        ttk.Label(
             frame,
             text=config.name,
             font=(_family(), 16, "bold"),
@@ -66,7 +66,7 @@ class AboutDialog:
         ):
             ttk.Label(frame, text=tr(key, **kwargs)).pack(anchor=tk.W, pady=2)
         ttk.Separator(frame, orient="horizontal").pack(fill=tk.X, pady=14)
-        tk.Label(
+        ttk.Label(
             frame,
             text=tr("about.description"),
             font=(_family(), 9),
@@ -153,7 +153,7 @@ class MessageDialog:
         frame.pack(fill=tk.BOTH, expand=True)
         body = ttk.Frame(frame)
         body.pack()
-        tk.Label(body, text=icon_text, fg=color, font=(_family(), 24)).pack(
+        ttk.Label(body, text=icon_text, foreground=color, font=(_family(), 24)).pack(
             side=tk.LEFT, padx=(0, 12)
         )
         ttk.Label(body, text=message, wraplength=360, justify=tk.LEFT).pack(

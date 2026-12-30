@@ -21,6 +21,13 @@ def _texts(widget):
     return values
 
 
+def _widgets(widget):
+    result = [widget]
+    for child in widget.winfo_children():
+        result.extend(_widgets(child))
+    return result
+
+
 def test_about_dialog_content_and_close(tk_root):
     dialog = AboutDialog(tk_root)
     tk_root.update_idletasks()
@@ -32,6 +39,7 @@ def test_about_dialog_content_and_close(tk_root):
     assert __author__ in texts
     assert __email__ in texts
     assert tr("about.description") in texts
+    assert not any(isinstance(w, tk.Label) for w in _widgets(dialog.window))
     dialog.close_button.invoke()
     tk_root.update_idletasks()
     assert not dialog.window.winfo_exists()
@@ -98,6 +106,7 @@ def test_message_dialog_levels(tk_root):
         tk_root.update_idletasks()
         assert dialog.window.title() == "Title"
         assert "Message body" in _texts(dialog.window)
+        assert not any(isinstance(w, tk.Label) for w in _widgets(dialog.window))
         dialog.ok_button.invoke()
         tk_root.update_idletasks()
         assert not dialog.window.winfo_exists()

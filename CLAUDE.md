@@ -84,9 +84,11 @@ independent of Tkinter so they are testable headless and reusable:
   events go through `queue.Queue` polled on the main thread.
 - `dnd.py` — optional `tkinterdnd2` import exposing `HAS_DND` and `DND_FILES`.
 - `dialogs.py` / `positioning.py` / `icon.py` / `browser.py` / `logging_config.py` /
-  `app.py` — About, update and message dialogs, monitor-aware centering, Tk-native PNG
-  icon loading (`package_asset_path()` resolves `icon.png` and `unlock.png` in source
-  and frozen builds), HTTPS-only browser opener, rotating file log, and bootstrap.
+  `app.py` — About, update and message dialogs (About and message dialogs use
+  `ttk.Label` throughout so their background matches the `clam` frame on Windows 11),
+  monitor-aware centering, Tk-native PNG icon loading (`package_asset_path()` resolves
+  `icon.png` and `unlock.png` in source and frozen builds), HTTPS-only browser opener,
+  rotating file log, and bootstrap.
 
 ### Invariants
 

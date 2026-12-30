@@ -9,7 +9,7 @@ It replaces the manual routine — rename to `.zip`, open the archive, delete th
 `documentProtection` tag from `word/settings.xml`, rename back — with one window.
 Built with Python and Tkinter.
 
-Version **0.3.0**
+Version **0.3.1**
 
 ## ✨ Features
 
@@ -32,7 +32,8 @@ Version **0.3.0**
 - 🌍 **Interface languages** — English and Russian, chosen from the OS locale and
   switchable under File → Language
 - ℹ️ **About dialog** and **update check** matching the sibling
-  `python-image-manipulator` project
+  `python-image-manipulator` project; About and message dialogs use theme-consistent
+  `ttk` widgets so their background matches the window under the `clam` theme
 - 🎨 **Custom icon** — one icon for the window, the About dialog, and installers,
   plus an open-padlock icon on the **Remove Protection** button
 - 📦 **Installers** for Linux (`.deb`, `.rpm`), Windows 10/11 (`setup.exe`),
@@ -194,7 +195,7 @@ domain vocabulary, decisions, and specifications.
 
 ## ℹ️ About
 
-- **Version:** 0.3.0
+- **Version:** 0.3.1
 - **License:** MIT
 - **Author:** Pavlenko Evgeniy
 - **Email:** [pavlenkoevgeniy85@gmail.com](mailto:pavlenkoevgeniy85@gmail.com)
