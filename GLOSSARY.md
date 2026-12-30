@@ -42,3 +42,6 @@
 - **Bundled icon** — the 256 px PNG shown in the window and the About dialog.
   Distinct from the **platform build icon**, the OS-specific file used by the
   installer or executable shell.
+- **Process button icon** — the 24 px transparent open-padlock PNG
+  (`src/docx_unlocker/unlock.png`) shown to the left of the **Remove Protection**
+  button text. If it cannot be loaded, the button falls back to text only.

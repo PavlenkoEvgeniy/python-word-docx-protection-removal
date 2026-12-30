@@ -2,7 +2,8 @@
 
 The icon is a rounded emerald-to-blue gradient tile holding a white
 document card with a green header and text lines, plus an amber badge with an
-open padlock for the protection-removal step.
+open padlock for the protection-removal step. The same script renders the small
+open-padlock icon shown on the process button.
 
 Run from the repository root:
 
@@ -26,6 +27,8 @@ PACKAGING_ICON = ROOT / "packaging" / "linux" / "docx-unlocker.png"
 S = 2048
 FINAL_SIZE = 1024
 PACKAGE_SIZE = 256
+PROCESS_ICON_SIZE = 24
+PROCESS_ICON_SUPERSAMPLE = 16
 
 GRADIENT_START = (16, 185, 129)   # emerald-500
 GRADIENT_END = (37, 99, 235)      # blue-600
@@ -34,6 +37,7 @@ HEADER = (5, 150, 105, 255)       # emerald-600
 GRID = (203, 213, 225, 255)       # slate-300
 CELL_TINT = (209, 250, 229, 255)  # emerald-100
 AMBER = (251, 191, 36, 255)       # amber-400
+PROCESS_ICON_COLOR = HEADER
 
 
 def lerp(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[int, int, int]:
@@ -241,6 +245,52 @@ def draw_icon(size: int = S) -> Image.Image:
     return background.resize((FINAL_SIZE, FINAL_SIZE), Image.Resampling.LANCZOS)
 
 
+def draw_process_icon(size: int = PROCESS_ICON_SIZE) -> Image.Image:
+    """Render the transparent open-padlock icon used on the process button."""
+    canvas = size * PROCESS_ICON_SUPERSAMPLE
+    # Geometry is designed on a 16-unit grid and scaled to the requested size.
+    scale = canvas / 16.0
+    image = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    stroke = max(1, round(1.7 * scale))
+
+    # Open shackle: attached on the left, arch raised and detached on the right.
+    shackle_left = 5.0 * scale
+    shackle_right = 11.0 * scale
+    shackle_top = 2.4 * scale
+    shackle_mid = 5.4 * scale
+    draw.arc(
+        [shackle_left, shackle_top, shackle_right, shackle_top + (shackle_right - shackle_left)],
+        start=180,
+        end=360,
+        fill=PROCESS_ICON_COLOR,
+        width=stroke,
+    )
+    draw.line(
+        [(shackle_left + stroke / 2, shackle_mid), (shackle_left + stroke / 2, 7.8 * scale)],
+        fill=PROCESS_ICON_COLOR,
+        width=stroke,
+    )
+
+    # Lock body with a transparent keyhole; the right end of the shackle stays
+    # detached from the body so the padlock reads as open.
+    draw.rounded_rectangle(
+        [2.5 * scale, 7.6 * scale, 13.5 * scale, 14.6 * scale],
+        radius=1.7 * scale,
+        fill=PROCESS_ICON_COLOR,
+    )
+    draw.ellipse(
+        [6.9 * scale, 9.0 * scale, 9.1 * scale, 11.2 * scale],
+        fill=(0, 0, 0, 0),
+    )
+    draw.rounded_rectangle(
+        [7.6 * scale, 10.4 * scale, 8.4 * scale, 12.7 * scale],
+        radius=0.4 * scale,
+        fill=(0, 0, 0, 0),
+    )
+    return image.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def write_icns(image: Image.Image, path: Path) -> None:
     """Write an ICNS container with standard PNG-based chunk types."""
     chunks = []
@@ -281,11 +331,13 @@ def main() -> None:
     small = icon.resize((PACKAGE_SIZE, PACKAGE_SIZE), Image.Resampling.LANCZOS)
     small.save(PACKAGE / "icon.png", optimize=True)
     small.save(PACKAGING_ICON, optimize=True)
+    draw_process_icon().save(PACKAGE / "unlock.png", optimize=True)
 
     print(f"Wrote {ASSETS / 'icon.png'}")
     print(f"Wrote {ASSETS / 'icon.ico'}")
     print(f"Wrote {ASSETS / 'icon.icns'}")
     print(f"Wrote {PACKAGE / 'icon.png'}")
+    print(f"Wrote {PACKAGE / 'unlock.png'}")
     print(f"Wrote {PACKAGING_ICON}")
 
 

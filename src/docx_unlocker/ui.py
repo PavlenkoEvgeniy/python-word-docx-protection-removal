@@ -15,7 +15,7 @@ from . import __version__, dnd
 from .config import config
 from .dialogs import AboutDialog, MessageDialog, UpdateDialog
 from .i18n import LANGUAGE_NAMES, detect_system_language, set_language, tr
-from .icon import load_window_icon
+from .icon import load_process_icon, load_window_icon
 from .settings_store import Settings, SettingsStore
 from .update_checker import UpdateInfo, check_for_update
 from .docx import FileResult, ProtectionTags, output_name_for, unprotect_file
@@ -159,9 +159,12 @@ class MainWindow:
             toolbar, text=tr("toolbar.clear"), command=self.clear_files
         )
         self.clear_button.pack(side=tk.LEFT, padx=(6, 0))
-        self.process_button = ttk.Button(
-            toolbar, text=tr("toolbar.process"), command=self.process_files
-        )
+        self._process_icon = load_process_icon(self.root)
+        process_options = {"text": tr("toolbar.process"), "command": self.process_files}
+        if self._process_icon is not None:
+            process_options["image"] = self._process_icon
+            process_options["compound"] = "left"
+        self.process_button = ttk.Button(toolbar, **process_options)
         self.process_button.pack(side=tk.RIGHT)
 
     def _build_options(self) -> None:

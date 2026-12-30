@@ -9,7 +9,7 @@ It replaces the manual routine — rename to `.zip`, open the archive, delete th
 `documentProtection` tag from `word/settings.xml`, rename back — with one window.
 Built with Python and Tkinter.
 
-Version **0.2.0**
+Version **0.3.0**
 
 ## ✨ Features
 
@@ -33,7 +33,8 @@ Version **0.2.0**
   switchable under File → Language
 - ℹ️ **About dialog** and **update check** matching the sibling
   `python-image-manipulator` project
-- 🎨 **Custom icon** — one icon for the window, the About dialog, and installers
+- 🎨 **Custom icon** — one icon for the window, the About dialog, and installers,
+  plus an open-padlock icon on the **Remove Protection** button
 - 📦 **Installers** for Linux (`.deb`, `.rpm`), Windows 10/11 (`setup.exe`),
   Windows 7 SP1 / 8 / 8.1 (`windows7-setup.exe`), and macOS (`.dmg`)
 
@@ -165,7 +166,7 @@ and invalid fields fall back to defaults. The log file is `app.log` next to
 ```bash
 make test          # pytest with 100% branch-coverage gate
 make run           # run from source
-make icon          # regenerate assets/icon.{png,ico,icns} and bundled icon
+make icon          # regenerate assets/icon.{png,ico,icns}, bundled icon, and button icon
 make pyinstaller   # one-file local build
 ```
 
@@ -193,7 +194,7 @@ domain vocabulary, decisions, and specifications.
 
 ## ℹ️ About
 
-- **Version:** 0.2.0
+- **Version:** 0.3.0
 - **License:** MIT
 - **Author:** Pavlenko Evgeniy
 - **Email:** [pavlenkoevgeniy85@gmail.com](mailto:pavlenkoevgeniy85@gmail.com)

@@ -13,7 +13,7 @@ class AppConfig:
     """Application configuration shared by the UI and the processing core."""
 
     name: str = "DOCX Unlocker"
-    version: str = "0.2.0"
+    version: str = "0.3.0"
     settings_dir_name: str = APP_DIR_NAME
     supported_languages: Tuple[str, ...] = SUPPORTED_LANGUAGES
     default_check_updates: bool = True

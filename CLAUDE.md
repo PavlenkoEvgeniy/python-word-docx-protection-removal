@@ -74,17 +74,19 @@ independent of Tkinter so they are testable headless and reusable:
   per-field validation/fallback and atomic writes.
 - `i18n.py` — JSON catalogs in `locales/` (`en`, `ru`), symbolic keys, English
   fallback, OS-locale detection.
-- `ui.py` — Tkinter main window: toolbar, two removal checkboxes, file
-  list `Treeview` with per-file statuses and details, native window menu (`tk.Menu`
-  attached to the root like `python-image-manipulator`), background batch worker and
-  background update worker. `_setup_dnd()` registers every widget (except menus) as a
-  drop target; dropped files and folders go through `add_paths()` (folders are scanned
-  non-recursively). Worker threads never touch Tk; events go through `queue.Queue`
-  polled on the main thread.
+- `ui.py` — Tkinter main window: toolbar (the process button shows the bundled
+  open-padlock `unlock.png` with `compound="left"`, falling back to text only), two
+  removal checkboxes, file list `Treeview` with per-file statuses and details, native
+  window menu (`tk.Menu` attached to the root like `python-image-manipulator`),
+  background batch worker and background update worker. `_setup_dnd()` registers every
+  widget (except menus) as a drop target; dropped files and folders go through
+  `add_paths()` (folders are scanned non-recursively). Worker threads never touch Tk;
+  events go through `queue.Queue` polled on the main thread.
 - `dnd.py` — optional `tkinterdnd2` import exposing `HAS_DND` and `DND_FILES`.
 - `dialogs.py` / `positioning.py` / `icon.py` / `browser.py` / `logging_config.py` /
   `app.py` — About, update and message dialogs, monitor-aware centering, Tk-native PNG
-  icon loading, HTTPS-only browser opener, rotating file log, and bootstrap.
+  icon loading (`package_asset_path()` resolves `icon.png` and `unlock.png` in source
+  and frozen builds), HTTPS-only browser opener, rotating file log, and bootstrap.
 
 ### Invariants
 
@@ -113,11 +115,13 @@ independent of Tkinter so they are testable headless and reusable:
   only `https://` URLs are opened in the browser (`browser.open_url`).
 - **No hardcoded user-visible text.** Menus, labels, buttons, statuses, dialogs, and
   file-dialog titles go through `tr()`. Logs and README stay English.
-- **The icon PNG is loaded by Tk directly.** `src/docx_unlocker/icon.png` is declared in
-  `[tool.setuptools.package-data]` and bundled with `--collect-data=docx_unlocker`.
-  Frozen builds read it from `sys._MEIPASS/docx_unlocker/icon.png`.
+- **The icon PNGs are loaded by Tk directly.** `src/docx_unlocker/icon.png` and
+  `src/docx_unlocker/unlock.png` are declared in `[tool.setuptools.package-data]` and
+  bundled with `--collect-data=docx_unlocker`. Frozen builds read them from
+  `sys._MEIPASS/docx_unlocker/`.
 - **A `PhotoImage` needs a surviving owner.** Assign it to its Label (`label.image =
-  photo`) in the About dialog.
+  photo`) in the About dialog; the main window keeps the process-button icon on
+  `self._process_icon`.
 - **Settings and the pipeline use boolean fields.** `remove_document_protection`
   defaults to `True`; `remove_permission_ranges` defaults to `False`. `language` is
   `None` until chosen explicitly.
@@ -136,8 +140,11 @@ independent of Tkinter so they are testable headless and reusable:
 
 - Build-time icons: `assets/icon.png` (Linux), `assets/icon.ico` (Windows), and
   `assets/icon.icns` (macOS). The bundled window/About icon is
-  `src/docx_unlocker/icon.png`; the Linux package icon is
+  `src/docx_unlocker/icon.png`, the 24 px process-button icon is
+  `src/docx_unlocker/unlock.png`; the Linux package icon is
   `packaging/linux/docx-unlocker.png`. `tools/generate_icon.py` regenerates all of them.
+  Both bundled PNGs are listed in `[tool.setuptools.package-data]` and collected with
+  `--collect-data=docx_unlocker`.
 - Linux installers are `.deb` and `.rpm` built by `packaging/linux/build_packages.sh`;
   both install `/usr/bin/docx-unlocker`, a desktop entry, and a 256 px hicolor icon.
   The RPM spec disables `__os_install_post` so the one-file payload is not stripped.

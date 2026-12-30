@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docx-unlocker"
-version = "0.2.0"
+version = "0.3.0"
 description = "Remove document protection from DOCX files"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -57,7 +57,7 @@ docx-unlocker = "docx_unlocker.app:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-docx_unlocker = ["icon.png", "locales/*.json"]
+docx_unlocker = ["icon.png", "unlock.png", "locales/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

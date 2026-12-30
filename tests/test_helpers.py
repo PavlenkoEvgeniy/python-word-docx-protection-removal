@@ -70,16 +70,23 @@ class TestIconPaths:
         assert path.exists()
         assert path.name == "icon.png"
 
+    def test_process_icon_exists(self):
+        path = icon.process_icon_path()
+        assert path.exists()
+        assert path.name == "unlock.png"
+
     def test_frozen_icon_path(self, tmp_path, monkeypatch):
         monkeypatch.setattr(icon.sys, "frozen", True, raising=False)
         monkeypatch.setattr(icon.sys, "_MEIPASS", str(tmp_path), raising=False)
         assert icon.package_icon_path() == tmp_path / "docx_unlocker" / "icon.png"
+        assert icon.process_icon_path() == tmp_path / "docx_unlocker" / "unlock.png"
 
     def test_frozen_icon_path_without_meipass(self, tmp_path, monkeypatch):
         monkeypatch.setattr(icon.sys, "frozen", True, raising=False)
         monkeypatch.delattr(icon.sys, "_MEIPASS", raising=False)
         monkeypatch.setattr(icon.sys, "executable", str(tmp_path / "app"))
         assert icon.package_icon_path() == tmp_path / "docx_unlocker" / "icon.png"
+        assert icon.process_icon_path() == tmp_path / "docx_unlocker" / "unlock.png"
 
 
 class TestDefaultOutputDirectory:
